@@ -97,5 +97,7 @@ betterleaks = { version = "latest", postinstall = """
 """, auto_update = true }
 tirith = "latest"
 hunk = "latest"
-gopass = "latest"
+gopass.version = "latest"
+gopass.postinstall = 'gopass completion bash > ~/.config/bash_completions.d/gopass'
 opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
+d2 = "latest"
