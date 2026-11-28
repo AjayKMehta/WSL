@@ -46,6 +46,9 @@ _zellij() {
             zellij,edit)
                 cmd="zellij__subcmd__edit"
                 ;;
+            zellij,events)
+                cmd="zellij__subcmd__events"
+                ;;
             zellij,help)
                 cmd="zellij__subcmd__help"
                 ;;
@@ -751,6 +754,9 @@ _zellij() {
             zellij__subcmd__help,edit)
                 cmd="zellij__subcmd__help__subcmd__edit"
                 ;;
+            zellij__subcmd__help,events)
+                cmd="zellij__subcmd__help__subcmd__events"
+                ;;
             zellij__subcmd__help,help)
                 cmd="zellij__subcmd__help__subcmd__help"
                 ;;
@@ -1211,7 +1217,7 @@ _zellij() {
 
     case "${cmd}" in
         zellij)
-            opts="-s -l -n -c -d -h -V --max-panes --data-dir --server --session --layout --layout-string --new-session-with-layout --config --config-dir --debug --help --version options setup web action ac list-sessions ls list-aliases la attach a watch w kill-session k delete-session d kill-all-sessions ka delete-all-sessions da run r plugin p edit e pipe subscribe prompt terminal help"
+            opts="-s -l -n -c -d -h -V --max-panes --data-dir --server --session --layout --layout-string --new-session-with-layout --config --config-dir --debug --help --version options setup web action ac list-sessions ls list-aliases la attach a watch w kill-session k delete-session d kill-all-sessions ka delete-all-sessions da run r plugin p edit e pipe subscribe events prompt terminal help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 1 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -4999,7 +5005,7 @@ _zellij() {
             return 0
             ;;
         zellij__subcmd__attach__subcmd__options)
-            opts="-h --simplified-ui --theme --theme-dark --theme-light --explicit-theme-hue --default-mode --default-shell --default-cwd --default-layout --layout-dir --theme-dir --keybinds-dir --keybinds-preset --keybinds-primary --keybinds-secondary --keybinds-unlock --mouse-mode --pane-frames --pane-frame-style --mirror-session --on-force-close --scroll-buffer-size --copy-command --copy-clipboard --copy-on-select --osc8-hyperlinks --scrollback-editor --session-name --attach-to-session --auto-layout --session-serialization --serialize-pane-viewport --scrollback-lines-to-serialize --styled-underlines --serialization-interval --disable-session-metadata --support-kitty-keyboard-protocol --support-kitty-graphics-protocol --grapheme-clusters --mirror-resizes-source-pane --live-view-release-key --web-server --web-sharing --stacked-resize --stacked-pane-list --stacked-pane-list-orientation --show-startup-tips --show-release-notes --advanced-mouse-actions --mouse-scroll-resize --scroll-mode-sync --mouse-hover-effects --mouse-hover-tips --visual-bell --focus-follows-mouse --mouse-click-through --context-menu-enabled --osc133-command-selection --word-separators --host-notification-protocol --post-command-discovery-hook --client-async-worker-tasks --nested-session-handling --dangerously-enable-paste-buffer-read --session-indicator --swap-layout-notification --on-quit --bars-hidden-on-start --hidden-bars-notification --mode-hints-when-bars-hidden --help true false true false"
+            opts="-h --simplified-ui --theme --theme-dark --theme-light --explicit-theme-hue --default-mode --default-shell --default-cwd --default-layout --layout-dir --theme-dir --keybinds-dir --keybinds-preset --keybinds-primary --keybinds-secondary --keybinds-unlock --mouse-mode --pane-frames --pane-frame-style --mirror-session --on-force-close --scroll-buffer-size --copy-command --copy-clipboard --copy-on-select --osc8-hyperlinks --scrollback-editor --session-name --attach-to-session --auto-layout --session-serialization --serialize-pane-viewport --scrollback-lines-to-serialize --styled-underlines --serialization-interval --disable-session-metadata --support-kitty-keyboard-protocol --support-kitty-graphics-protocol --grapheme-clusters --mirror-resizes-source-pane --live-view-release-key --web-server --web-sharing --stacked-resize --stacked-pane-list --stacked-pane-list-orientation --show-startup-tips --show-release-notes --show-setup-screen --advanced-mouse-actions --mouse-scroll-resize --scroll-mode-sync --mouse-hover-effects --mouse-hover-tips --visual-bell --focus-follows-mouse --mouse-click-through --context-menu-enabled --osc133-command-selection --word-separators --host-notification-protocol --post-command-discovery-hook --client-async-worker-tasks --nested-session-handling --dangerously-enable-paste-buffer-read --session-indicator --swap-layout-notification --on-quit --bars-hidden-on-start --hidden-bars-notification --mode-hints-when-bars-hidden --help true false true false"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -5194,6 +5200,10 @@ _zellij() {
                     return 0
                     ;;
                 --show-release-notes)
+                    COMPREPLY=($(compgen -W "true false" -- "${cur}"))
+                    return 0
+                    ;;
+                --show-setup-screen)
                     COMPREPLY=($(compgen -W "true false" -- "${cur}"))
                     return 0
                     ;;
@@ -5398,8 +5408,42 @@ _zellij() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
+        zellij__subcmd__events)
+            opts="-t -p -h --type --pane-id --tab-id --no-initial-state --help"
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                --type)
+                    COMPREPLY=($(compgen -W "pane_opened pane_closed pane_focused pane_renamed pane_moved pane_floating_changed pane_fullscreen_changed pane_exited pane_cwd_changed pane_command_changed tab_created tab_closed tab_renamed tab_moved tab_focused mode_changed client_attached client_detached session_renamed session_ending" -- "${cur}"))
+                    return 0
+                    ;;
+                -t)
+                    COMPREPLY=($(compgen -W "pane_opened pane_closed pane_focused pane_renamed pane_moved pane_floating_changed pane_fullscreen_changed pane_exited pane_cwd_changed pane_command_changed tab_created tab_closed tab_renamed tab_moved tab_focused mode_changed client_attached client_detached session_renamed session_ending" -- "${cur}"))
+                    return 0
+                    ;;
+                --pane-id)
+                    COMPREPLY=($(compgen -f "${cur}"))
+                    return 0
+                    ;;
+                -p)
+                    COMPREPLY=($(compgen -f "${cur}"))
+                    return 0
+                    ;;
+                --tab-id)
+                    COMPREPLY=($(compgen -f "${cur}"))
+                    return 0
+                    ;;
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
         zellij__subcmd__help)
-            opts="options setup web action list-sessions list-aliases attach watch kill-session delete-session kill-all-sessions delete-all-sessions run plugin edit pipe subscribe prompt terminal help"
+            opts="options setup web action list-sessions list-aliases attach watch kill-session delete-session kill-all-sessions delete-all-sessions run plugin edit pipe subscribe events prompt terminal help"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -6910,6 +6954,20 @@ _zellij() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
+        zellij__subcmd__help__subcmd__events)
+            opts=""
+            if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
+                COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+                return 0
+            fi
+            case "${prev}" in
+                *)
+                    COMPREPLY=()
+                    ;;
+            esac
+            COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+            return 0
+            ;;
         zellij__subcmd__help__subcmd__help)
             opts=""
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
@@ -7317,7 +7375,7 @@ _zellij() {
             return 0
             ;;
         zellij__subcmd__options)
-            opts="-h --simplified-ui --theme --theme-dark --theme-light --explicit-theme-hue --default-mode --default-shell --default-cwd --default-layout --layout-dir --theme-dir --keybinds-dir --keybinds-preset --keybinds-primary --keybinds-secondary --keybinds-unlock --mouse-mode --pane-frames --pane-frame-style --mirror-session --on-force-close --scroll-buffer-size --copy-command --copy-clipboard --copy-on-select --osc8-hyperlinks --scrollback-editor --session-name --attach-to-session --auto-layout --session-serialization --serialize-pane-viewport --scrollback-lines-to-serialize --styled-underlines --serialization-interval --disable-session-metadata --support-kitty-keyboard-protocol --support-kitty-graphics-protocol --grapheme-clusters --mirror-resizes-source-pane --live-view-release-key --web-server --web-sharing --stacked-resize --stacked-pane-list --stacked-pane-list-orientation --show-startup-tips --show-release-notes --advanced-mouse-actions --mouse-scroll-resize --scroll-mode-sync --mouse-hover-effects --mouse-hover-tips --visual-bell --focus-follows-mouse --mouse-click-through --context-menu-enabled --osc133-command-selection --word-separators --host-notification-protocol --post-command-discovery-hook --client-async-worker-tasks --nested-session-handling --dangerously-enable-paste-buffer-read --session-indicator --swap-layout-notification --on-quit --bars-hidden-on-start --hidden-bars-notification --mode-hints-when-bars-hidden --help true false true false"
+            opts="-h --simplified-ui --theme --theme-dark --theme-light --explicit-theme-hue --default-mode --default-shell --default-cwd --default-layout --layout-dir --theme-dir --keybinds-dir --keybinds-preset --keybinds-primary --keybinds-secondary --keybinds-unlock --mouse-mode --pane-frames --pane-frame-style --mirror-session --on-force-close --scroll-buffer-size --copy-command --copy-clipboard --copy-on-select --osc8-hyperlinks --scrollback-editor --session-name --attach-to-session --auto-layout --session-serialization --serialize-pane-viewport --scrollback-lines-to-serialize --styled-underlines --serialization-interval --disable-session-metadata --support-kitty-keyboard-protocol --support-kitty-graphics-protocol --grapheme-clusters --mirror-resizes-source-pane --live-view-release-key --web-server --web-sharing --stacked-resize --stacked-pane-list --stacked-pane-list-orientation --show-startup-tips --show-release-notes --show-setup-screen --advanced-mouse-actions --mouse-scroll-resize --scroll-mode-sync --mouse-hover-effects --mouse-hover-tips --visual-bell --focus-follows-mouse --mouse-click-through --context-menu-enabled --osc133-command-selection --word-separators --host-notification-protocol --post-command-discovery-hook --client-async-worker-tasks --nested-session-handling --dangerously-enable-paste-buffer-read --session-indicator --swap-layout-notification --on-quit --bars-hidden-on-start --hidden-bars-notification --mode-hints-when-bars-hidden --help true false true false"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -7512,6 +7570,10 @@ _zellij() {
                     return 0
                     ;;
                 --show-release-notes)
+                    COMPREPLY=($(compgen -W "true false" -- "${cur}"))
+                    return 0
+                    ;;
+                --show-setup-screen)
                     COMPREPLY=($(compgen -W "true false" -- "${cur}"))
                     return 0
                     ;;
@@ -8479,7 +8541,7 @@ _zellij() {
             return 0
             ;;
         zellij__subcmd__terminal__subcmd__options)
-            opts="-h --simplified-ui --theme --theme-dark --theme-light --explicit-theme-hue --default-mode --default-shell --default-cwd --default-layout --layout-dir --theme-dir --keybinds-dir --keybinds-preset --keybinds-primary --keybinds-secondary --keybinds-unlock --mouse-mode --pane-frames --pane-frame-style --mirror-session --on-force-close --scroll-buffer-size --copy-command --copy-clipboard --copy-on-select --osc8-hyperlinks --scrollback-editor --session-name --attach-to-session --auto-layout --session-serialization --serialize-pane-viewport --scrollback-lines-to-serialize --styled-underlines --serialization-interval --disable-session-metadata --support-kitty-keyboard-protocol --support-kitty-graphics-protocol --grapheme-clusters --mirror-resizes-source-pane --live-view-release-key --web-server --web-sharing --stacked-resize --stacked-pane-list --stacked-pane-list-orientation --show-startup-tips --show-release-notes --advanced-mouse-actions --mouse-scroll-resize --scroll-mode-sync --mouse-hover-effects --mouse-hover-tips --visual-bell --focus-follows-mouse --mouse-click-through --context-menu-enabled --osc133-command-selection --word-separators --host-notification-protocol --post-command-discovery-hook --client-async-worker-tasks --nested-session-handling --dangerously-enable-paste-buffer-read --session-indicator --swap-layout-notification --on-quit --bars-hidden-on-start --hidden-bars-notification --mode-hints-when-bars-hidden --help true false true false"
+            opts="-h --simplified-ui --theme --theme-dark --theme-light --explicit-theme-hue --default-mode --default-shell --default-cwd --default-layout --layout-dir --theme-dir --keybinds-dir --keybinds-preset --keybinds-primary --keybinds-secondary --keybinds-unlock --mouse-mode --pane-frames --pane-frame-style --mirror-session --on-force-close --scroll-buffer-size --copy-command --copy-clipboard --copy-on-select --osc8-hyperlinks --scrollback-editor --session-name --attach-to-session --auto-layout --session-serialization --serialize-pane-viewport --scrollback-lines-to-serialize --styled-underlines --serialization-interval --disable-session-metadata --support-kitty-keyboard-protocol --support-kitty-graphics-protocol --grapheme-clusters --mirror-resizes-source-pane --live-view-release-key --web-server --web-sharing --stacked-resize --stacked-pane-list --stacked-pane-list-orientation --show-startup-tips --show-release-notes --show-setup-screen --advanced-mouse-actions --mouse-scroll-resize --scroll-mode-sync --mouse-hover-effects --mouse-hover-tips --visual-bell --focus-follows-mouse --mouse-click-through --context-menu-enabled --osc133-command-selection --word-separators --host-notification-protocol --post-command-discovery-hook --client-async-worker-tasks --nested-session-handling --dangerously-enable-paste-buffer-read --session-indicator --swap-layout-notification --on-quit --bars-hidden-on-start --hidden-bars-notification --mode-hints-when-bars-hidden --help true false true false"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
                 return 0
@@ -8674,6 +8736,10 @@ _zellij() {
                     return 0
                     ;;
                 --show-release-notes)
+                    COMPREPLY=($(compgen -W "true false" -- "${cur}"))
+                    return 0
+                    ;;
+                --show-setup-screen)
                     COMPREPLY=($(compgen -W "true false" -- "${cur}"))
                     return 0
                     ;;

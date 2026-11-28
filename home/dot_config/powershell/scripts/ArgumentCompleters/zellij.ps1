@@ -69,6 +69,7 @@ Register-ArgumentCompleter -Native -CommandName 'zellij' -ScriptBlock {
             [CompletionResult]::new('e', 'e', [CompletionResultType]::ParameterValue, 'Edit file with default $EDITOR / $VISUAL Returns: Created pane ID (format: terminal_<id>)')
             [CompletionResult]::new('pipe', 'pipe', [CompletionResultType]::ParameterValue, 'Send data to one or more plugins, launch them if they are not running')
             [CompletionResult]::new('subscribe', 'subscribe', [CompletionResultType]::ParameterValue, 'Subscribe to pane render updates (viewport and scrollback)')
+            [CompletionResult]::new('events', 'events', [CompletionResultType]::ParameterValue, 'Stream structured session events (pane, tab, focus, mode, client and session changes) as JSON lines')
             [CompletionResult]::new('prompt', 'prompt', [CompletionResultType]::ParameterValue, 'Show a UI element to the person at the terminal and print their answer (e.g. zellij prompt confirm "Deploy?")')
             [CompletionResult]::new('terminal', 'terminal', [CompletionResultType]::ParameterValue, 'Open a session in the Zellij terminal, without another terminal emulator')
             [CompletionResult]::new('help', 'help', [CompletionResultType]::ParameterValue, 'Print this message or the help of the given subcommand(s)')
@@ -123,6 +124,7 @@ Register-ArgumentCompleter -Native -CommandName 'zellij' -ScriptBlock {
             [CompletionResult]::new('--stacked-pane-list-orientation', '--stacked-pane-list-orientation', [CompletionResultType]::ParameterName, 'Whether new stacks show their titles in a column (vertical) or in a row (horizontal) default is vertical')
             [CompletionResult]::new('--show-startup-tips', '--show-startup-tips', [CompletionResultType]::ParameterName, 'Whether to show startup tips when starting a new session default is true')
             [CompletionResult]::new('--show-release-notes', '--show-release-notes', [CompletionResultType]::ParameterName, 'Whether to show release notes on first run of a new version default is true')
+            [CompletionResult]::new('--show-setup-screen', '--show-setup-screen', [CompletionResultType]::ParameterName, 'Whether to offer the desktop integration setup screen when a new session starts default is true')
             [CompletionResult]::new('--advanced-mouse-actions', '--advanced-mouse-actions', [CompletionResultType]::ParameterName, 'Whether to enable mouse hover effects and pane grouping functionality default is true')
             [CompletionResult]::new('--mouse-scroll-resize', '--mouse-scroll-resize', [CompletionResultType]::ParameterName, 'Whether Ctrl+ScrollWheel resizes panes default is true')
             [CompletionResult]::new('--scroll-mode-sync', '--scroll-mode-sync', [CompletionResultType]::ParameterName, 'Whether scrolling a pane implicitly enters (and leaving the scroll implicitly exits) Scroll mode default is true')
@@ -2950,6 +2952,7 @@ Register-ArgumentCompleter -Native -CommandName 'zellij' -ScriptBlock {
             [CompletionResult]::new('--stacked-pane-list-orientation', '--stacked-pane-list-orientation', [CompletionResultType]::ParameterName, 'Whether new stacks show their titles in a column (vertical) or in a row (horizontal) default is vertical')
             [CompletionResult]::new('--show-startup-tips', '--show-startup-tips', [CompletionResultType]::ParameterName, 'Whether to show startup tips when starting a new session default is true')
             [CompletionResult]::new('--show-release-notes', '--show-release-notes', [CompletionResultType]::ParameterName, 'Whether to show release notes on first run of a new version default is true')
+            [CompletionResult]::new('--show-setup-screen', '--show-setup-screen', [CompletionResultType]::ParameterName, 'Whether to offer the desktop integration setup screen when a new session starts default is true')
             [CompletionResult]::new('--advanced-mouse-actions', '--advanced-mouse-actions', [CompletionResultType]::ParameterName, 'Whether to enable mouse hover effects and pane grouping functionality default is true')
             [CompletionResult]::new('--mouse-scroll-resize', '--mouse-scroll-resize', [CompletionResultType]::ParameterName, 'Whether Ctrl+ScrollWheel resizes panes default is true')
             [CompletionResult]::new('--scroll-mode-sync', '--scroll-mode-sync', [CompletionResultType]::ParameterName, 'Whether scrolling a pane implicitly enters (and leaving the scroll implicitly exits) Scroll mode default is true')
@@ -3025,6 +3028,7 @@ Register-ArgumentCompleter -Native -CommandName 'zellij' -ScriptBlock {
             [CompletionResult]::new('--stacked-pane-list-orientation', '--stacked-pane-list-orientation', [CompletionResultType]::ParameterName, 'Whether new stacks show their titles in a column (vertical) or in a row (horizontal) default is vertical')
             [CompletionResult]::new('--show-startup-tips', '--show-startup-tips', [CompletionResultType]::ParameterName, 'Whether to show startup tips when starting a new session default is true')
             [CompletionResult]::new('--show-release-notes', '--show-release-notes', [CompletionResultType]::ParameterName, 'Whether to show release notes on first run of a new version default is true')
+            [CompletionResult]::new('--show-setup-screen', '--show-setup-screen', [CompletionResultType]::ParameterName, 'Whether to offer the desktop integration setup screen when a new session starts default is true')
             [CompletionResult]::new('--advanced-mouse-actions', '--advanced-mouse-actions', [CompletionResultType]::ParameterName, 'Whether to enable mouse hover effects and pane grouping functionality default is true')
             [CompletionResult]::new('--mouse-scroll-resize', '--mouse-scroll-resize', [CompletionResultType]::ParameterName, 'Whether Ctrl+ScrollWheel resizes panes default is true')
             [CompletionResult]::new('--scroll-mode-sync', '--scroll-mode-sync', [CompletionResultType]::ParameterName, 'Whether scrolling a pane implicitly enters (and leaving the scroll implicitly exits) Scroll mode default is true')
@@ -3348,6 +3352,17 @@ Register-ArgumentCompleter -Native -CommandName 'zellij' -ScriptBlock {
             [CompletionResult]::new('--help', '--help', [CompletionResultType]::ParameterName, 'Print help')
             break
         }
+        'zellij;events' {
+            [CompletionResult]::new('-t', '-t', [CompletionResultType]::ParameterName, 'Only emit events of these types (e.g. --type pane_focused tab_created)')
+            [CompletionResult]::new('--type', '--type', [CompletionResultType]::ParameterName, 'Only emit events of these types (e.g. --type pane_focused tab_created)')
+            [CompletionResult]::new('-p', '-p', [CompletionResultType]::ParameterName, 'Only emit events about these panes (e.g. terminal_1, plugin_2, or a bare number like 1)')
+            [CompletionResult]::new('--pane-id', '--pane-id', [CompletionResultType]::ParameterName, 'Only emit events about these panes (e.g. terminal_1, plugin_2, or a bare number like 1)')
+            [CompletionResult]::new('--tab-id', '--tab-id', [CompletionResultType]::ParameterName, 'Only emit events about these tabs or panes in them (stable tab ids, as shown by list-tabs)')
+            [CompletionResult]::new('--no-initial-state', '--no-initial-state', [CompletionResultType]::ParameterName, 'Do not emit the initial_state event describing the session when listening starts')
+            [CompletionResult]::new('-h', '-h', [CompletionResultType]::ParameterName, 'Print help')
+            [CompletionResult]::new('--help', '--help', [CompletionResultType]::ParameterName, 'Print help')
+            break
+        }
         'zellij;prompt' {
             [CompletionResult]::new('--title', '--title', [CompletionResultType]::ParameterName, 'Title shown at the top of the popup (e.g. --title "Git")')
             [CompletionResult]::new('--timeout', '--timeout', [CompletionResultType]::ParameterName, 'How long the popup stays open; an unanswered prompt then exits 124 and a notice just closes (e.g. --timeout 30s)')
@@ -3633,6 +3648,7 @@ Register-ArgumentCompleter -Native -CommandName 'zellij' -ScriptBlock {
             [CompletionResult]::new('--stacked-pane-list-orientation', '--stacked-pane-list-orientation', [CompletionResultType]::ParameterName, 'Whether new stacks show their titles in a column (vertical) or in a row (horizontal) default is vertical')
             [CompletionResult]::new('--show-startup-tips', '--show-startup-tips', [CompletionResultType]::ParameterName, 'Whether to show startup tips when starting a new session default is true')
             [CompletionResult]::new('--show-release-notes', '--show-release-notes', [CompletionResultType]::ParameterName, 'Whether to show release notes on first run of a new version default is true')
+            [CompletionResult]::new('--show-setup-screen', '--show-setup-screen', [CompletionResultType]::ParameterName, 'Whether to offer the desktop integration setup screen when a new session starts default is true')
             [CompletionResult]::new('--advanced-mouse-actions', '--advanced-mouse-actions', [CompletionResultType]::ParameterName, 'Whether to enable mouse hover effects and pane grouping functionality default is true')
             [CompletionResult]::new('--mouse-scroll-resize', '--mouse-scroll-resize', [CompletionResultType]::ParameterName, 'Whether Ctrl+ScrollWheel resizes panes default is true')
             [CompletionResult]::new('--scroll-mode-sync', '--scroll-mode-sync', [CompletionResultType]::ParameterName, 'Whether scrolling a pane implicitly enters (and leaving the scroll implicitly exits) Scroll mode default is true')
@@ -3688,6 +3704,7 @@ Register-ArgumentCompleter -Native -CommandName 'zellij' -ScriptBlock {
             [CompletionResult]::new('edit', 'edit', [CompletionResultType]::ParameterValue, 'Edit file with default $EDITOR / $VISUAL Returns: Created pane ID (format: terminal_<id>)')
             [CompletionResult]::new('pipe', 'pipe', [CompletionResultType]::ParameterValue, 'Send data to one or more plugins, launch them if they are not running')
             [CompletionResult]::new('subscribe', 'subscribe', [CompletionResultType]::ParameterValue, 'Subscribe to pane render updates (viewport and scrollback)')
+            [CompletionResult]::new('events', 'events', [CompletionResultType]::ParameterValue, 'Stream structured session events (pane, tab, focus, mode, client and session changes) as JSON lines')
             [CompletionResult]::new('prompt', 'prompt', [CompletionResultType]::ParameterValue, 'Show a UI element to the person at the terminal and print their answer (e.g. zellij prompt confirm "Deploy?")')
             [CompletionResult]::new('terminal', 'terminal', [CompletionResultType]::ParameterValue, 'Open a session in the Zellij terminal, without another terminal emulator')
             [CompletionResult]::new('help', 'help', [CompletionResultType]::ParameterValue, 'Print this message or the help of the given subcommand(s)')
@@ -4150,6 +4167,9 @@ Register-ArgumentCompleter -Native -CommandName 'zellij' -ScriptBlock {
             break
         }
         'zellij;help;subscribe' {
+            break
+        }
+        'zellij;help;events' {
             break
         }
         'zellij;help;prompt' {
