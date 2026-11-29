@@ -73,7 +73,7 @@ minikube = "latest"
 
 "aqua:BurntSushi/ripgrep" = { version = "latest", postinstall = """
   rg --generate=complete-bash > ~/.config/bash_completions.d/rg
-  rg --generate=complete-powershell > ~/.config/powershell/scripts/ArgumentCompleters/_rg.psg
+  rg --generate=complete-powershell > ~/.config/powershell/scripts/ArgumentCompleters/_rg.ps1
 """ }
 
 stylua = "latest"
