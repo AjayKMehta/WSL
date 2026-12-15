@@ -17,7 +17,8 @@ o.tabstop = 2
 o.softtabstop = 2
 o.autoindent = true
 
-opt.fillchars = { eob = " " }
+-- 0.13: vim.o now accepts table-style values directly
+o.fillchars = { eob = " " }
 o.ignorecase = true
 o.smartcase = true
 
@@ -27,7 +28,7 @@ o.relativenumber = false
 o.numberwidth = 2
 o.ruler = false
 
--- disable nvim intro
+-- Disable nvim intro
 opt.shortmess:append("sI")
 
 -- https://nanotipsforvim.prose.sh/change-vims-window-title
@@ -48,9 +49,7 @@ o.undodir = vim.fn.stdpath("cache") .. "/undo"
 o.updatetime = 100
 
 -- Highlight trailing characters
-
--- vim.o doesn't work!
-opt.listchars = {
+o.listchars = {
     tab = "▸ ",
     trail = "·",
 }
@@ -69,8 +68,7 @@ o.splitright = true
 o.timeoutlen = 400
 o.undofile = true
 
--- go to previous/next line with h,l,left arrow and right arrow
--- when cursor reaches end/beginning of line
+-- Go to previous/next line with h,l,left,right at line boundaries
 opt.whichwrap:append("<>[]hl")
 
 vim.g.loaded_node_provider = 0
@@ -88,17 +86,9 @@ o.grepformat = "%f:%l:%c:%m"
 o.breakindentopt = "list:-1"
 o.breakindent = true
 
--- https://dev.to/anurag_pramanik/how-to-enable-undercurl-in-neovim-terminal-and-tmux-setup-guide-2ld7
--- Undercurl
-vim.cmd([[let &t_Cs = "\e[4:3m"]])
-vim.cmd([[let &t_Ce = "\e[4:0m"]])
-
 -- Native spelling functionality
-
-opt.spelllang = "en_us"
-opt.spell = true
-
--- https://jdhao.github.io/2019/04/26/words_completion_nvim/
+o.spelllang = "en_us"
+o.spell = true
 opt.dictionary:append("/usr/share/dict/words")
 
 -- Experimental UI2: floating cmdline and messages
@@ -134,18 +124,9 @@ require("vim._core.ui2").enable({
             wmsg = "msg",
             typed_cmd = "cmd",
         },
-        cmd = {
-            height = 0.5,
-        },
-        dialog = {
-            height = 0.5,
-        },
-        msg = {
-            height = 0.3,
-            timeout = 5000,
-        },
-        pager = {
-            height = 0.5,
-        },
     },
 })
+
+o.messagesopt = "maxheight:50,wait:1500,history:5000"
+
+o.autoread = true

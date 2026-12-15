@@ -74,11 +74,11 @@ map_desc({ "x", "o" }, "ii", function()
     sel.select_textobject("@conditional.inner", "textobjects")
 end, "Select inner part of a conditional")
 
-map_desc({ "x", "o" }, "al", function()
+map_desc({ "x", "o" }, "a}", function()
     sel.select_textobject("@loop.outer", "textobjects")
 end, "Select outer part of a loop")
 
-map_desc({ "x", "o" }, "il", function()
+map_desc({ "x", "o" }, "i}", function()
     sel.select_textobject("@loop.inner", "textobjects")
 end, "Select inner part of a loop")
 
@@ -158,11 +158,11 @@ map_desc("n", "[c", function()
     move.goto_previous_start("@class.outer")
 end, "Go to previous class start")
 
-map_desc("n", "]C", function()
+map_desc("n", "]/", function()
     move.goto_next_end("@class.outer")
 end, "Go to next class end")
 
-map_desc("n", "[C", function()
+map_desc("n", "[/", function()
     move.goto_previous_end("@class.outer")
 end, "Go to previous class end")
 

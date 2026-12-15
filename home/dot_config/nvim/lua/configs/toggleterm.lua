@@ -20,8 +20,6 @@ require("toggleterm").setup({
             return (h < 35) and 35 or h
         end,
     },
-    -- There seems to be a weird interaction between <C-hjkl> mappings and those from tmux-navigator. The latter will cause terminal windows to be non-modifiable.
-    -- Works again after changing persist_* to false in setup 🤷‍♂️
     persist_size = false,
     persist_mode = false,
     -- https://github.com/akinsho/toggleterm.nvim/wiki/Per-file-type-shell

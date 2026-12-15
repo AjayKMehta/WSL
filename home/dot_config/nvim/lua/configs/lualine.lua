@@ -22,6 +22,17 @@ M.setup = function(theme)
         red = "#ec5f67",
     }
 
+
+    local mc_status = function()
+        local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+        local count = #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, {})
+        if count == 0 then
+            return ""
+        end
+        local mode = vim.o.follow and "FOLLOW" or "FREE"
+        return string.format(" [MC: %d | %s] ", count + 1, mode)
+    end
+
     local function diff_source()
         local gitsigns = vim.b.gitsigns_status_dict
         if gitsigns then
@@ -205,7 +216,9 @@ M.setup = function(theme)
                         end
                     end,
                 },
-                { "mode", dotnet.lualine.jobs },
+                { mc_status },
+                { "mode" },
+                { dotnet.lualine.jobs }
             },
             lualine_b = {
                 {
