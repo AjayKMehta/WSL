@@ -41,6 +41,18 @@ return {
             })
             linters.chktex.ignore_exitcode = true
 
+            -- Fix annoying false positives about globals
+            linters.selene.args = {
+                "--config",
+                function()
+                    return vim.fs.find("selene.toml", { upward = true, path = vim.fn.expand("%:p:h") })[1]
+                        or (vim.fn.stdpath("config") .. "/selene.toml")
+                end,
+                "--display-style",
+                "json",
+                "-",
+            }
+
             -- Lint code automatically
 
             local function debounce(ms, fn)
