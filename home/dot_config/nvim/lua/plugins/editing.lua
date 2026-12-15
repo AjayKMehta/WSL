@@ -75,30 +75,6 @@ return {
         event = { "VeryLazy" },
         config = load_config("undo_glow"),
     },
-    {
-        "smoka7/multicursors.nvim",
-        event = "VeryLazy",
-        dependencies = {
-            "nvim-treesitter/nvim-treesitter",
-            "nvimtools/hydra.nvim",
-        },
-        cmd = { "MCstart", "MCvisual", "MCclear", "MCpattern", "MCvisualPattern", "MCunderCursor" },
-        keys = {
-            {
-                mode = { "n" },
-                "<Leader>ms",
-                "<cmd>MCstart<cr>",
-                desc = "Create a selection for selected text or word under the cursor",
-            },
-            {
-                mode = { "v" },
-                "ms",
-                "<cmd>MCstart<cr>",
-                desc = "Create a selection for selected text or word under the cursor",
-            },
-        },
-        config = load_config("multicursors"),
-    },
     -- Copy data to system clipboard only when you press 'y'. 'd', 'x' will be filtered out.
     {
         "ibhagwan/smartyank.nvim",
